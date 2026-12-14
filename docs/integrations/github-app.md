@@ -71,7 +71,9 @@ App registration: permissions **Contents: read**, **Metadata: read**, organizati
 **Members: read** (to check that an organization installer is an owner); subscribe to the **Push**
 event (installation and installation-repository events are always sent); turn on **Request user
 authorization (OAuth) during installation** and set the **Callback URL** to
-`https://<api>/github/setup` (with OAuth on, GitHub sends installers there instead of the Setup
-URL); webhook URL `https://<api>/webhooks/github` (payloads up to 10 MB). TO VERIFY on the live
+`https://<web app>/github/setup` (with OAuth on, GitHub sends installers there instead of the Setup
+URL). The web app holds the install nonce cookie on its own origin and relays the callback to the
+API's `/github/setup` (`apps/web/src/routes/github/setup.ts`); pointing the callback straight at
+the API only works when the browser talks to the API directly; webhook URL `https://<api>/webhooks/github` (payloads up to 10 MB). TO VERIFY on the live
 App: the `state` given to `installations/new` comes back on that callback with `code` and
 `installation_id`.

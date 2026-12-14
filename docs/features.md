@@ -3,8 +3,13 @@
 What the DPDPA Consent Platform does, and how the pieces connect end to end.
 Technical detail per module lives in `CLAUDE.md`; this file is the map.
 
-Status: backend only (Hono API, `apps/api`). No product screens yet; the API is
-documented at `/docs` (Scalar) and `/openapi.json`.
+Status: API (Hono, `apps/api`, documented at `/docs` and `/openapi.json`) plus web app
+(`apps/web`, TanStack Start BFF) with screens for every module: dashboard, breaches, rights
+(staff + public portal), controls, remediation, findings, risks, assessments, consent, notices,
+ROPA, DPIA, AI register, processors, transfers, setup, policies, training, access reviews,
+websites, code repositories, integrations + GitHub App, trust center (admin + public page),
+questionnaires + answer library, auditor rooms (admin + auditor portal), members, API keys,
+audit trail, settings and platform admin (super admins).
 
 ---
 
@@ -206,7 +211,7 @@ Digests claim each org once per day, so a retry never sends twice.
 
 ## 4. Not done yet
 
-- Frontend screens (`apps/web` is a starter page + typed API client).
+- Frontend component / end-to-end tests (only unit tests of pure code so far).
 - Sandboxed HoundDog scanner for the GitHub App (needs hosting).
 - Live testing of AWS / Google Workspace / GitHub adapters (built against recorded responses).
 - Policy drafting with AI (templates only).
