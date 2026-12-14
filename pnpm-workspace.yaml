@@ -9,3 +9,5 @@ overrides:
   # Security: transitive via next>postcss (GHSA-2v37-7h3g-55p8, GHSA-68fv-2mgg-jv7q)
   "nanoid@<3.3.18": "^3.3.18"
   "source-map-js@<1.2.2": "^1.2.2"
+  # Keep query-core in step with the pinned react-query (newer core is younger than minimumReleaseAge).
+  "@tanstack/query-core": "5.108.2"
