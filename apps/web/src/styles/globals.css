@@ -1,0 +1,11 @@
+@import "tailwindcss";
+/* HeroUI v3 (successor of NextUI): theme tokens + component styles. Utilities such as
+   bg-surface, text-muted, border-border, bg-accent, text-danger read its tokens. Dark theme:
+   `.dark` on <html>, set before first paint by the script in routes/__root.tsx. */
+@import "@heroui/styles";
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
