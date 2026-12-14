@@ -7,6 +7,7 @@ import { env } from "../config/env.ts";
 import { sql } from "drizzle-orm";
 import { currentScope, runInScope, scopeParams, SCOPE_SQL } from "./scope.ts";
 import * as schema from "./schemas/index.ts";
+import { acceptDateParams } from "./date-params.ts";
 
 // PGlite's drizzle instance shares the same query-builder surface; typing both
 // as postgres-js keeps upper layers driver-agnostic.
@@ -103,10 +104,9 @@ async function connect(): Promise<{ db: Db; close: () => Promise<void> }> {
     const { default: postgres } = await import("postgres");
     const { drizzle } = await import("drizzle-orm/postgres-js");
     const client = postgres(env.DATABASE_URL, { max: 10 });
-    return {
-      db: drizzle(scopedPostgres(client), { schema }),
-      close: () => client.end(),
-    };
+    const db = drizzle(scopedPostgres(client), { schema });
+    acceptDateParams(client.options.serializers);
+    return { db, close: () => client.end() };
   }
   // Embedded Postgres for local dev without Docker.
   const { PGlite } = await import("@electric-sql/pglite");
