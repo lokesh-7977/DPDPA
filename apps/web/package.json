@@ -23,7 +23,7 @@
     "@tanstack/react-router-ssr-query": "1.167.3",
     "@tanstack/react-start": "1.169.7",
     "clsx": "2.1.1",
-    "hono": "^4.13.19",
+    "hono": "^4.13.26",
     "react": "19.2.8",
     "react-aria": "^3.53.1",
     "react-aria-components": "^1.22.1",
